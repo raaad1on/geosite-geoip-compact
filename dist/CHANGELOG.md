@@ -1,5 +1,31 @@
 # История изменений compact geo
 
+## 2026-12-05 11:42 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 1169 | 1169 | 0 | 0 |
+| geosite category-ads | 850 | 852 | 2 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25451 | 25451 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `ad025a5560c8` | `d1d0461b4bd8` |
+| `geosite-compact.dat` | `a8dc684ccd08` | `9549cb4c75f3` |
+| `geoip-ru.srs` | `7d45ca2045ee` | `7d45ca2045ee` |
+| `geosite-category-ru.srs` | `e6ab82652998` | `e6ab82652998` |
+
+<details><summary>Примеры +/− (кратко)</summary>
+
+**geosite category-ads**
+- добавлено: `full:o207216.ingest.sentry.io`, `full:o207216.ingest.us.sentry.io`
+
+</details>
+
 ## 2026-12-04 04:03 UTC
 
 ### Изменения в базах
@@ -954,27 +980,6 @@ _Изменились только бинарники/прочие артефа�
 | Файл | sha256 (было) | sha256 (стало) |
 | --- | --- | --- |
 | `geoip-compact.dat` | `b382de4420cd` | `c502673e69d1` |
-| `geosite-compact.dat` | `86cd7ae2e8e0` | `86cd7ae2e8e0` |
-| `geoip-ru.srs` | `1330cd63c4da` | `1330cd63c4da` |
-| `geosite-category-ru.srs` | `3ea824e1c8a5` | `3ea824e1c8a5` |
-
-_Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
-
-## 2026-10-12 18:48 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1106 | 1106 | 0 | 0 |
-| geosite category-ads | 843 | 843 | 0 | 0 |
-| geosite private | 131 | 131 | 0 | 0 |
-| geoip ru | 25171 | 25171 | 0 | 0 |
-| geoip private | 18 | 18 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `c502673e69d1` | `b382de4420cd` |
 | `geosite-compact.dat` | `86cd7ae2e8e0` | `86cd7ae2e8e0` |
 | `geoip-ru.srs` | `1330cd63c4da` | `1330cd63c4da` |
 | `geosite-category-ru.srs` | `3ea824e1c8a5` | `3ea824e1c8a5` |
