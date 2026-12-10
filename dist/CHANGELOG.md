@@ -1,5 +1,31 @@
 # История изменений compact geo
 
+## 2026-12-10 17:55 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 1169 | 1169 | 0 | 0 |
+| geosite category-ads | 852 | 858 | 6 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25451 | 25451 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `ad025a5560c8` | `ad025a5560c8` |
+| `geosite-compact.dat` | `9549cb4c75f3` | `b37a9d9d9f28` |
+| `geoip-ru.srs` | `7d45ca2045ee` | `7d45ca2045ee` |
+| `geosite-category-ru.srs` | `e6ab82652998` | `e6ab82652998` |
+
+<details><summary>Примеры +/− (кратко)</summary>
+
+**geosite category-ads**
+- добавлено: `ad-cdn.qingting.fm`, `ad-cdn.qtfm.cn`, `ad.qingting.fm`, `ad.qtfm.cn`, `adlaunch.qingting.fm`, `adlaunch.qtfm.cn`
+
+</details>
+
 ## 2026-12-09 16:16 UTC
 
 ### Изменения в базах
@@ -957,31 +983,5 @@ _Изменились только бинарники/прочие артефа�
 **geoip ru**
 - добавлено: `135.106.51.0/24`, `135.106.52.0/23`, `135.106.55.0/24`, `135.106.58.0/23`, `135.106.60.0/24`, `141.133.54.0/23`, `141.133.56.0/21`, `141.133.64.0/21`, `141.133.72.0/22`, `141.133.76.0/24`, `145.249.111.0/24`, `146.158.68.0/22` … (+60)
 - удалено: `145.249.111.0/27`, `145.249.111.128/25`, `145.249.111.32/28`, `145.249.111.48/29`, `145.249.111.56/32`, `145.249.111.58/31`, `145.249.111.60/30`, `145.249.111.64/26`, `147.45.224.0/21`, `159.200.200.0/24`, `185.176.25.0/24`, `193.57.136.0/22` … (+37)
-
-</details>
-
-## 2026-10-15 08:09 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1106 | 1111 | 5 | 0 |
-| geosite category-ads | 843 | 843 | 0 | 0 |
-| geosite private | 131 | 131 | 0 | 0 |
-| geoip ru | 25171 | 25171 | 0 | 0 |
-| geoip private | 18 | 18 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `c502673e69d1` | `c502673e69d1` |
-| `geosite-compact.dat` | `86cd7ae2e8e0` | `87c93346740d` |
-| `geoip-ru.srs` | `1330cd63c4da` | `1330cd63c4da` |
-| `geosite-category-ru.srs` | `3ea824e1c8a5` | `90d5d23dd816` |
-
-<details><summary>Примеры +/− (кратко)</summary>
-
-**geosite category-ru**
-- добавлено: `full:error-tracking.megamarket.tech`, `full:metrics.21-school.ru`, `full:sentry.sberauto.com`, `full:tracing-http.megamarket.tech`, `sbermarketing.ru`
 
 </details>
