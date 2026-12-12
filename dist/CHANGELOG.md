@@ -1,5 +1,26 @@
 # История изменений compact geo
 
+## 2026-12-12 17:56 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 1169 | 1169 | 0 | 0 |
+| geosite category-ads | 858 | 858 | 0 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25473 | 25473 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `48b1b5d3365c` | `6ac405c6e12c` |
+| `geosite-compact.dat` | `b37a9d9d9f28` | `b37a9d9d9f28` |
+| `geoip-ru.srs` | `e27cc481fca5` | `e27cc481fca5` |
+| `geosite-category-ru.srs` | `e6ab82652998` | `e6ab82652998` |
+
+_Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
+
 ## 2026-12-11 19:15 UTC
 
 ### Изменения в базах
@@ -964,24 +985,3 @@ _Изменились только бинарники/прочие артефа�
 - добавлено: `full:localhost.weixin.qq.com`, `full:localhost.work.weixin.qq.com`
 
 </details>
-
-## 2026-10-17 07:40 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1111 | 1111 | 0 | 0 |
-| geosite category-ads | 843 | 843 | 0 | 0 |
-| geosite private | 131 | 131 | 0 | 0 |
-| geoip ru | 25194 | 25194 | 0 | 0 |
-| geoip private | 18 | 18 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `759989f407ee` | `740d8143418d` |
-| `geosite-compact.dat` | `87c93346740d` | `87c93346740d` |
-| `geoip-ru.srs` | `d34c090a078b` | `d34c090a078b` |
-| `geosite-category-ru.srs` | `90d5d23dd816` | `90d5d23dd816` |
-
-_Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
