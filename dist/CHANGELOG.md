@@ -1,5 +1,32 @@
 # История изменений compact geo
 
+## 2026-12-14 18:54 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 1169 | 1174 | 6 | 1 |
+| geosite category-ads | 858 | 858 | 0 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25473 | 25473 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `6ac405c6e12c` | `6ac405c6e12c` |
+| `geosite-compact.dat` | `b37a9d9d9f28` | `d544de8e9e18` |
+| `geoip-ru.srs` | `e27cc481fca5` | `e27cc481fca5` |
+| `geosite-category-ru.srs` | `e6ab82652998` | `67ad9917b9c9` |
+
+<details><summary>Примеры +/− (кратко)</summary>
+
+**geosite category-ru**
+- добавлено: `alfabank.sale`, `edna.id`, `edna.io`, `kvantora.ai`, `tiwi.pro`, `tomyo.app`
+- удалено: `full:mvideo.edna.io`
+
+</details>
+
 ## 2026-12-12 17:56 UTC
 
 ### Изменения в базах
@@ -955,33 +982,5 @@ _Изменились только бинарники/прочие артефа�
 
 **geosite category-ru**
 - добавлено: `amt-insurance.com`, `bitrix24.com`, `bitrix24.net`, `bitrix24.tech`, `bitrix24public.com`, `bitrixphone.com`, `bitrixsoft.com`, `chat2desk.com`, `full:kp-config-smart-tv.akamaized.net`, `full:kp-configs-smart-tv.s3.eu-central-1.amazonaws.com`, `joyreactor.cc`, `ktalk.host` … (+4)
-
-</details>
-
-## 2026-10-18 07:55 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1111 | 1121 | 10 | 0 |
-| geosite category-ads | 843 | 843 | 0 | 0 |
-| geosite private | 131 | 133 | 2 | 0 |
-| geoip ru | 25194 | 25194 | 0 | 0 |
-| geoip private | 18 | 18 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `740d8143418d` | `759989f407ee` |
-| `geosite-compact.dat` | `87c93346740d` | `7648c3242851` |
-| `geoip-ru.srs` | `d34c090a078b` | `d34c090a078b` |
-| `geosite-category-ru.srs` | `90d5d23dd816` | `f9c9be3a9e78` |
-
-<details><summary>Примеры +/− (кратко)</summary>
-
-**geosite category-ru**
-- добавлено: `beget.app`, `beget.cloud`, `beget.de`, `beget.hosting`, `beget.pro`, `beget.tech`, `begetcdn.cloud`, `sprut.io`, `timeweb.tech`, `timewebcloud.kz`
-**geosite private**
-- добавлено: `full:localhost.weixin.qq.com`, `full:localhost.work.weixin.qq.com`
 
 </details>
