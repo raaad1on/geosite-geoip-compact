@@ -710,6 +710,7 @@ tildacdn.com
 tildacdn.net
 timeweb.cloud
 timeweb.com
+timeweb.org
 timeweb.tech
 timewebcloud.kz
 tinkoff-group.com
@@ -729,6 +730,7 @@ tracker.my.com
 trbcdn.net
 turbopages.org
 tvoyodbo.online
+twc1.net
 ubs.com
 ucoz.ae
 ucoz.club

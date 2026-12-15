@@ -1,5 +1,34 @@
 # История изменений compact geo
 
+## 2026-12-15 22:53 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 1174 | 1176 | 2 | 0 |
+| geosite category-ads | 858 | 857 | 1 | 2 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25473 | 25473 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `6ac405c6e12c` | `48b1b5d3365c` |
+| `geosite-compact.dat` | `d544de8e9e18` | `f5c7a616207b` |
+| `geoip-ru.srs` | `e27cc481fca5` | `e27cc481fca5` |
+| `geosite-category-ru.srs` | `67ad9917b9c9` | `d8a06eb818ea` |
+
+<details><summary>Примеры +/− (кратко)</summary>
+
+**geosite category-ru**
+- добавлено: `timeweb.org`, `twc1.net`
+**geosite category-ads**
+- добавлено: `doubleclick.ne.jp`
+- удалено: `51.la`, `data.flurry.com`
+
+</details>
+
 ## 2026-12-14 18:54 UTC
 
 ### Изменения в базах
@@ -956,31 +985,5 @@ _Изменились только бинарники/прочие артефа�
 
 **geosite category-ru**
 - добавлено: `hellodoc.app`, `medrocket.me`, `terratraf.com`, `terratraf.io`
-
-</details>
-
-## 2026-10-19 08:41 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1121 | 1137 | 16 | 0 |
-| geosite category-ads | 843 | 843 | 0 | 0 |
-| geosite private | 133 | 133 | 0 | 0 |
-| geoip ru | 25194 | 25194 | 0 | 0 |
-| geoip private | 18 | 18 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `759989f407ee` | `759989f407ee` |
-| `geosite-compact.dat` | `7648c3242851` | `e1bbeb49608f` |
-| `geoip-ru.srs` | `d34c090a078b` | `d34c090a078b` |
-| `geosite-category-ru.srs` | `f9c9be3a9e78` | `feba5d21993b` |
-
-<details><summary>Примеры +/− (кратко)</summary>
-
-**geosite category-ru**
-- добавлено: `amt-insurance.com`, `bitrix24.com`, `bitrix24.net`, `bitrix24.tech`, `bitrix24public.com`, `bitrixphone.com`, `bitrixsoft.com`, `chat2desk.com`, `full:kp-config-smart-tv.akamaized.net`, `full:kp-configs-smart-tv.s3.eu-central-1.amazonaws.com`, `joyreactor.cc`, `ktalk.host` … (+4)
 
 </details>
