@@ -60,6 +60,7 @@ PY
 convert_one geosite category-ru geosite-category-ru
 convert_one geosite private geosite-private
 convert_one geosite category-ads geosite-category-ads
+convert_one geosite category-ip-check geosite-category-ip-check
 convert_one geoip ru geoip-ru
 convert_one geoip private geoip-private
 
@@ -95,6 +96,12 @@ must_match "$GEOSITE_JSON" "www.gosuslugi.ru"
 must_match "$GEOSITE_JSON" "yandex.ru"
 must_not_match "$GEOSITE_JSON" "google.com"
 must_not_match "$GEOSITE_JSON" "example.com"
+
+IPCHECK_JSON="$WORK_DIR/geosite-category-ip-check.json"
+must_match "$IPCHECK_JSON" "api.ipify.org"
+must_match "$IPCHECK_JSON" "ifconfig.me"
+must_match "$IPCHECK_JSON" "ip.mail.ru"
+must_not_match "$IPCHECK_JSON" "google.com"
 
 # First RU CIDR host from compiled list
 RU_SAMPLE_IP="$(python3 - "$GEOIP_JSON" <<'PY'

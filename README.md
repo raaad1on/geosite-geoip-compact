@@ -6,7 +6,7 @@
 
 - **Совместимость конфига** — те же теги:
   - `geoip:ru`, `geoip:private`
-  - `geosite:private`, **`geosite:category-ru`**, `geosite:category-ads`
+  - `geosite:private`, **`geosite:category-ru`**, `geosite:category-ads`, **`geosite:category-ip-check`**
 - **`geosite:category-ru`**:
   1. Сохраняется **исходный** `data/category-ru` из [domain-list-community](https://github.com/v2fly/domain-list-community) со всеми **`include:`** — дальше работает штатный **`go run ./`**: **`resolveList`**, фильтры **`@` / `@-`** на включениях, **`polishList`**, **`&`**.
   2. Собирается **эталонный** `dlc.dat`, из него **v2dat unpack** `category-ru` (уже полностью развёрнутый список).
@@ -17,6 +17,11 @@
 **Почему не «плоский flatten» в Python:** скрипт `flatten_category_ru.py` обходил только текст и **не** повторял логику Go (фильтры атрибутов на `include:`, `polishList`). **Почему не подмена всего файла распакованным списком:** повторный `go run` снова прогоняет `polishList` и может **схлопнуть** уже корректный набор правил (число записей падало).
 
 - **`private`**, **`category-ads`** — из финального `dlc.dat` (**geoview**).
+- **`category-ip-check`** — сводный список IP/geo-чекеров:
+  1. База [v2fly `category-ip-geo-detect`](https://github.com/v2fly/domain-list-community/blob/master/data/category-ip-geo-detect) через `include:`.
+  2. Локальные домены: [`sources/ip-check-extras.txt`](sources/ip-check-extras.txt).
+  3. Внешние списки (CI): [skullvek/Mihomo-RouteKit](https://github.com/skullvek/Mihomo-RouteKit), [DigneZzZ/routing](https://github.com/DigneZzZ/routing) (без push/gstatic), [chubin/awesome-console-services](https://github.com/chubin/awesome-console-services), [mthcht GeoIP CSV](https://github.com/mthcht/awesome-lists), Elastic IP-lookup hosts.
+  4. Сборка: **`scripts/build_category_ip_check.py`** → `data/category-ip-check` → `go run ./` → compact `.dat` / `.srs`.
 - **GeoIP** — срез [Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat): **`RU`**, **`PRIVATE`**.
 
 ### sing-box SRS (как у [SagerNet/sing-geosite](https://github.com/SagerNet/sing-geosite))
@@ -69,6 +74,7 @@ https://github.com/raaad1on/geosite-geoip-compact/releases/download/latest/geosi
 https://github.com/raaad1on/geosite-geoip-compact/releases/download/latest/geoip-private.srs
 https://github.com/raaad1on/geosite-geoip-compact/releases/download/latest/geosite-private.srs
 https://github.com/raaad1on/geosite-geoip-compact/releases/download/latest/geosite-category-ads.srs
+https://github.com/raaad1on/geosite-geoip-compact/releases/download/latest/geosite-category-ip-check.srs
 ```
 
 В репозитории: `dist/geoip-compact.dat`, `dist/geosite-compact.dat`, `dist/srs/*.srs`, `dist/text/*.txt`, `dist/text/*.json` (те же списки доменов/CIDR как JSON-массив).
@@ -86,6 +92,13 @@ https://github.com/raaad1on/geosite-geoip-compact/releases/download/latest/geosi
 "DirectIp": ["geoip:private", "geoip:ru"],
 "DirectSites": ["geosite:private", "geosite:category-ru"],
 "BlockSites": ["geosite:category-ads"]
+```
+
+IP-чекеры (чтобы показывали реальный/нужный выход — обычно `direct` или отдельный outbound):
+
+```json
+"domain": ["geosite:category-ip-check"],
+"outboundTag": "direct"
 ```
 
 ### sing-box
@@ -118,6 +131,7 @@ https://github.com/raaad1on/geosite-geoip-compact/releases/download/latest/geosi
 ### Скрипты
 
 - **`scripts/append_runet_extras_to_category_ru.py`** — основной для CI (Xray geosite).
+- **`scripts/build_category_ip_check.py`** — merge IP-чекеров → `category-ip-check`.
 - **`scripts/build_and_validate_srs.sh`** — compact `.dat` → `.srs` + проверка sing-box.
 - **`scripts/export_lists_json.py`** — `dist/text/*.txt` → JSON-массивы (`*.json`).
 - **`scripts/flatten_category_ru.py`** — устарело для прод-сборки; только эксперименты.

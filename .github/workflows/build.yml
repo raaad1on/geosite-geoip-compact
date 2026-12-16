@@ -100,7 +100,18 @@ jobs:
             work/runetfreedom-unpack \
             -o domain-list-community/data/category-ru
 
-      - name: Rebuild dlc.dat with extended category-ru
+      # Merge v2fly category-ip-geo-detect + local extras + remote IP-checker lists
+      - name: Build category-ip-check
+        run: |
+          python3 scripts/build_category_ip_check.py \
+            --dlc-data domain-list-community/data \
+            --extras sources/ip-check-extras.txt \
+            -o domain-list-community/data/category-ip-check \
+            --hosts-out work/ip-check-merged-hosts.txt
+          test -s domain-list-community/data/category-ip-check
+          echo "category-ip-check lines: $(wc -l < domain-list-community/data/category-ip-check)"
+
+      - name: Rebuild dlc.dat with extended category-ru + category-ip-check
         run: |
           cd domain-list-community
           go run ./
@@ -116,7 +127,7 @@ jobs:
           mkdir -p dist
           geoview -type geosite -action convert \
             -input domain-list-community/dlc.dat \
-            -list "private,category-ru,category-ads,PRIVATE,CATEGORY-RU,CATEGORY-ADS" \
+            -list "private,category-ru,category-ads,category-ip-check,PRIVATE,CATEGORY-RU,CATEGORY-ADS,CATEGORY-IP-CHECK" \
             -output dist/geosite-compact.dat \
             -format geosite \
             -strict=false
@@ -146,7 +157,9 @@ jobs:
         run: |
           mkdir -p dist/text
           v2dat unpack geoip -o dist/text -f ru -f private dist/geoip-compact.dat
-          v2dat unpack geosite -o dist/text -f private -f category-ru -f category-ads dist/geosite-compact.dat
+          v2dat unpack geosite -o dist/text \
+            -f private -f category-ru -f category-ads -f category-ip-check \
+            dist/geosite-compact.dat
           printf '%s\n' \
             'О текстовом дампе geosite-compact_category-ru.txt' \
             '-----------------------------------------------' \
@@ -155,6 +168,14 @@ jobs:
             'избыточные поддомены (polishList). В Xray geosite:category-ru матчит' \
             'эти хосты через правило на зону .ru. См. README репозитория.' \
             > dist/text/README-category-ru.txt
+          printf '%s\n' \
+            'geosite:category-ip-check' \
+            '-------------------------' \
+            'Сводка IP/geo-чекеров: v2fly category-ip-geo-detect + sources/ip-check-extras.txt' \
+            '+ skullvek/Mihomo-RouteKit, DigneZzZ/routing (без push/gstatic),' \
+            'chubin/awesome-console-services, mthcht GeoIP CSV, Elastic lookup hosts.' \
+            'См. scripts/build_category_ip_check.py' \
+            > dist/text/README-category-ip-check.txt
 
       - name: Sanity check category-ru is not empty
         run: |
@@ -168,7 +189,9 @@ jobs:
         run: |
           python3 scripts/export_lists_json.py --dir dist/text
           test -s dist/text/geosite-compact_category-ru.json
+          test -s dist/text/geosite-compact_category-ip-check.json
           python3 -c "import json; d=json.load(open('dist/text/geosite-compact_category-ru.json')); assert isinstance(d,list) and len(d)>0; print('category-ru json:', len(d))"
+          python3 -c "import json; d=json.load(open('dist/text/geosite-compact_category-ip-check.json')); assert isinstance(d,list) and len(d)>100; print('category-ip-check json:', len(d))"
 
       # geoview → JSON (version 1) → sing-box rule-set compile → .srs
       # + match nalog.ru/gosuslugi.ru + sing-box check с local binary rule_set
@@ -187,7 +210,8 @@ jobs:
             dist/srs/geoip-private.srs \
             dist/srs/geosite-category-ru.srs \
             dist/srs/geosite-private.srs \
-            dist/srs/geosite-category-ads.srs
+            dist/srs/geosite-category-ads.srs \
+            dist/srs/geosite-category-ip-check.srs
           do
             test -s "$f" || { echo "missing or empty: $f"; exit 1; }
             echo "OK $(wc -c < "$f") bytes  $f"
@@ -253,7 +277,7 @@ jobs:
             echo ""
             echo "### Состав"
             echo "- \`geoip-compact.dat\`, \`geosite-compact.dat\` — Xray"
-            echo "- \`geoip-ru.srs\`, \`geosite-category-ru.srs\` (+ private, category-ads) — sing-box"
+            echo "- \`geoip-ru.srs\`, \`geosite-category-ru.srs\` (+ private, category-ads, category-ip-check) — sing-box"
             echo "- \`CHANGELOG.md\` — накопленная краткая история диффов"
             echo "- \`*.txt\` / \`*.json\` — распакованные списки (текст и JSON-массив)"
             echo ""
@@ -267,7 +291,9 @@ jobs:
             echo "- [geosite-category-ru.srs](${BASE}/geosite-category-ru.srs)"
             echo "- [geosite-private.srs](${BASE}/geosite-private.srs)"
             echo "- [geosite-category-ads.srs](${BASE}/geosite-category-ads.srs)"
+            echo "- [geosite-category-ip-check.srs](${BASE}/geosite-category-ip-check.srs)"
             echo "- [geosite-compact_category-ru.json](${BASE}/geosite-compact_category-ru.json)"
+            echo "- [geosite-compact_category-ip-check.json](${BASE}/geosite-compact_category-ip-check.json)"
             echo "- [geoip-compact_ru.json](${BASE}/geoip-compact_ru.json)"
             echo "- [CHANGELOG.md](${BASE}/CHANGELOG.md)"
           } > release_notes.md
@@ -299,6 +325,7 @@ jobs:
             dist/srs/geosite-category-ru.srs
             dist/srs/geosite-private.srs
             dist/srs/geosite-category-ads.srs
+            dist/srs/geosite-category-ip-check.srs
             dist/text/*.txt
             dist/text/*.json
             dist/CHANGELOG.md
@@ -326,6 +353,7 @@ jobs:
             dist/srs/geosite-category-ru.srs
             dist/srs/geosite-private.srs
             dist/srs/geosite-category-ads.srs
+            dist/srs/geosite-category-ip-check.srs
             dist/text/*.txt
             dist/text/*.json
             dist/CHANGELOG.md

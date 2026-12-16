@@ -13,6 +13,7 @@ from pathlib import Path
 LISTS = (
     ("geosite category-ru", "dist/text/geosite-compact_category-ru.txt"),
     ("geosite category-ads", "dist/text/geosite-compact_category-ads.txt"),
+    ("geosite category-ip-check", "dist/text/geosite-compact_category-ip-check.txt"),
     ("geosite private", "dist/text/geosite-compact_private.txt"),
     ("geoip ru", "dist/text/geoip-compact_ru.txt"),
     ("geoip private", "dist/text/geoip-compact_private.txt"),
@@ -23,6 +24,7 @@ BINARY = (
     ("geosite-compact.dat", "dist/geosite-compact.dat"),
     ("geoip-ru.srs", "dist/srs/geoip-ru.srs"),
     ("geosite-category-ru.srs", "dist/srs/geosite-category-ru.srs"),
+    ("geosite-category-ip-check.srs", "dist/srs/geosite-category-ip-check.srs"),
 )
 
 SAMPLE = 12
