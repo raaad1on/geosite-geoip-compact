@@ -1,5 +1,33 @@
 # История изменений compact geo
 
+## 2026-12-16 14:08 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 1178 | 1178 | 0 | 0 |
+| geosite category-ads | 857 | 857 | 0 | 0 |
+| geosite category-ip-check | 1730 | 1731 | 1 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25473 | 25473 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `6ac405c6e12c` | `6ac405c6e12c` |
+| `geosite-compact.dat` | `b6ac71a476dc` | `b0b2661b5534` |
+| `geoip-ru.srs` | `e27cc481fca5` | `e27cc481fca5` |
+| `geosite-category-ru.srs` | `1db89e582119` | `1db89e582119` |
+| `geosite-category-ip-check.srs` | `c3d11203f9b9` | `69677ae753d3` |
+
+<details><summary>Примеры +/− (кратко)</summary>
+
+**geosite category-ip-check**
+- добавлено: `full:api.beacondb.net`
+
+</details>
+
 ## 2026-12-16 07:44 UTC
 
 ### Изменения в базах
@@ -963,31 +991,3 @@ _Изменились только бинарники/прочие артефа�
 | `geosite-category-ru.srs` | `da5886a728e4` | `da5886a728e4` |
 
 _Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
-
-## 2026-10-21 08:26 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1141 | 1143 | 2 | 0 |
-| geosite category-ads | 843 | 844 | 1 | 0 |
-| geosite private | 133 | 133 | 0 | 0 |
-| geoip ru | 25194 | 25194 | 0 | 0 |
-| geoip private | 18 | 18 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `759989f407ee` | `740d8143418d` |
-| `geosite-compact.dat` | `79ee7f607156` | `be2eed6c1ae3` |
-| `geoip-ru.srs` | `d34c090a078b` | `d34c090a078b` |
-| `geosite-category-ru.srs` | `34d032c9ca11` | `da5886a728e4` |
-
-<details><summary>Примеры +/− (кратко)</summary>
-
-**geosite category-ru**
-- добавлено: `avito.com`, `avito.tech`
-**geosite category-ads**
-- добавлено: `full:o33249.ingest.us.sentry.io`
-
-</details>
