@@ -1,5 +1,35 @@
 # История изменений compact geo
 
+## 2026-12-16 07:44 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 1176 | 1178 | 2 | 0 |
+| geosite category-ads | 857 | 857 | 0 | 0 |
+| geosite category-ip-check | 0 | 1730 | 1730 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25473 | 25473 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `48b1b5d3365c` | `6ac405c6e12c` |
+| `geosite-compact.dat` | `f5c7a616207b` | `b6ac71a476dc` |
+| `geoip-ru.srs` | `e27cc481fca5` | `e27cc481fca5` |
+| `geosite-category-ru.srs` | `d8a06eb818ea` | `1db89e582119` |
+| `geosite-category-ip-check.srs` | `—` | `c3d11203f9b9` |
+
+<details><summary>Примеры +/− (кратко)</summary>
+
+**geosite category-ru**
+- добавлено: `1440.space`, `imob.is`
+**geosite category-ip-check**
+- добавлено: `02ip.ru`, `101ip.ru`, `1ip.fr`, `1ip.io`, `1ip.it`, `1ip.kz`, `1ip.nl`, `2ip.cc`, `2ip.ee`, `2ip.eu`, `2ip.ge`, `2ip.info` … (+1718)
+
+</details>
+
 ## 2026-12-15 22:53 UTC
 
 ### Изменения в базах
@@ -959,31 +989,5 @@ _Изменились только бинарники/прочие артефа�
 - добавлено: `avito.com`, `avito.tech`
 **geosite category-ads**
 - добавлено: `full:o33249.ingest.us.sentry.io`
-
-</details>
-
-## 2026-10-20 08:22 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1137 | 1141 | 4 | 0 |
-| geosite category-ads | 843 | 843 | 0 | 0 |
-| geosite private | 133 | 133 | 0 | 0 |
-| geoip ru | 25194 | 25194 | 0 | 0 |
-| geoip private | 18 | 18 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `759989f407ee` | `759989f407ee` |
-| `geosite-compact.dat` | `e1bbeb49608f` | `79ee7f607156` |
-| `geoip-ru.srs` | `d34c090a078b` | `d34c090a078b` |
-| `geosite-category-ru.srs` | `feba5d21993b` | `34d032c9ca11` |
-
-<details><summary>Примеры +/− (кратко)</summary>
-
-**geosite category-ru**
-- добавлено: `hellodoc.app`, `medrocket.me`, `terratraf.com`, `terratraf.io`
 
 </details>
