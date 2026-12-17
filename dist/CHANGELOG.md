@@ -1,5 +1,28 @@
 # История изменений compact geo
 
+## 2026-12-17 09:31 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 1178 | 1178 | 0 | 0 |
+| geosite category-ads | 857 | 857 | 0 | 0 |
+| geosite category-ip-check | 1731 | 1731 | 0 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25473 | 25473 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `6ac405c6e12c` | `48b1b5d3365c` |
+| `geosite-compact.dat` | `b0b2661b5534` | `b0b2661b5534` |
+| `geoip-ru.srs` | `e27cc481fca5` | `e27cc481fca5` |
+| `geosite-category-ru.srs` | `1db89e582119` | `1db89e582119` |
+| `geosite-category-ip-check.srs` | `69677ae753d3` | `69677ae753d3` |
+
+_Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
+
 ## 2026-12-16 14:08 UTC
 
 ### Изменения в базах
@@ -970,24 +993,3 @@ _Изменились только бинарники/прочие артефа�
 - добавлено: `ds-servers.com`, `dsn.host`, `dsncdn.net`
 
 </details>
-
-## 2026-10-21 10:54 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1143 | 1143 | 0 | 0 |
-| geosite category-ads | 844 | 844 | 0 | 0 |
-| geosite private | 133 | 133 | 0 | 0 |
-| geoip ru | 25194 | 25194 | 0 | 0 |
-| geoip private | 18 | 18 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `740d8143418d` | `759989f407ee` |
-| `geosite-compact.dat` | `be2eed6c1ae3` | `be2eed6c1ae3` |
-| `geoip-ru.srs` | `d34c090a078b` | `d34c090a078b` |
-| `geosite-category-ru.srs` | `da5886a728e4` | `da5886a728e4` |
-
-_Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
