@@ -164,7 +164,7 @@ jobs:
         run: |
           mkdir -p dist/text
           v2dat unpack geoip -o dist/text -f ru -f private dist/geoip-compact.dat
-          # domain:ru / domain:yandex / domain:kaspersky.com — общие маски, не голые имена хостов
+          # domain: только у доменов первого уровня (ru, yandex). Остальные — как в v2fly, без префикса.
           go run ./cmd/export-geosite-lists \
             -input dist/geosite-compact.dat \
             -out dist/text \
@@ -172,10 +172,10 @@ jobs:
           printf '%s\n' \
             'О дампе geosite-compact_category-ru.txt / .json' \
             '-----------------------------------------------' \
-            'Правила записаны с типом: domain: — суффикс (domain:ru покрывает все *.ru),' \
+            'Домены первого уровня записаны как domain:ru, domain:yandex — это суффиксы.' \
+            'Остальные имена без префикса domain: (yandex.com, kaspersky.com) — тоже суффиксы, как в v2fly.' \
             'full: — только точное имя. Общие маски стоят в начале списка.' \
-            'Отдельные хосты, уже покрытые domain:ru, domain:yandex.com, domain:kaspersky.com' \
-            'и другими родителями, в вывод не дублируются. См. README репозитория.' \
+            'Хосты, уже покрытые ru, yandex.com, kaspersky.com и другими родителями, не дублируются.' \
             > dist/text/README-category-ru.txt
           printf '%s\n' \
             'geosite:category-ip-check' \
@@ -192,7 +192,7 @@ jobs:
             echo "category-ru list is empty"
             exit 1
           fi
-          for rule in domain:ru domain:yandex domain:yandex.com domain:kaspersky.com; do
+          for rule in domain:ru domain:yandex yandex.com kaspersky.com; do
             grep -qx "$rule" dist/text/geosite-compact_category-ru.txt || {
               echo "missing general rule in category-ru export: $rule"
               exit 1
@@ -238,7 +238,7 @@ jobs:
           python3 scripts/export_lists_json.py --dir dist/text --glob 'geoip-compact_*.txt'
           test -s dist/text/geosite-compact_category-ru.json
           test -s dist/text/geosite-compact_category-ip-check.json
-          python3 -c "import json; d=json.load(open('dist/text/geosite-compact_category-ru.json')); assert isinstance(d,list) and 'domain:ru' in d and 'domain:yandex' in d; print('category-ru json:', len(d))"
+          python3 -c "import json; d=json.load(open('dist/text/geosite-compact_category-ru.json')); assert isinstance(d,list) and 'domain:ru' in d and 'yandex.com' in d and 'domain:yandex.com' not in d; print('category-ru json:', len(d))"
           python3 -c "import json; d=json.load(open('dist/text/geosite-compact_category-ip-check.json')); assert isinstance(d,list) and len(d)>100; print('category-ip-check json:', len(d))"
           python3 -c "import json; d=json.load(open('dist/text/geoip-compact_ru.json')); assert isinstance(d,list) and len(d)>1000; print('geoip ru json:', len(d))"
 

@@ -55,7 +55,7 @@
 
 Отдельные зоны вроде `kaspersky.de` или `yandex.by` остаются: это другие домены, их не покрывают ни `kaspersky.com`, ни суффикс `yandex`.
 
-Выгрузка `geosite-compact_category-ru.txt` и `.json` пишет правила явно: **`domain:ru`**, **`domain:yandex`**, **`domain:yandex.com`**, **`domain:kaspersky.com`**. Префикс `domain:` означает суффикс, поэтому `domain:ru` покрывает все `*.ru`. Общие маски стоят в начале списка. Голая строка `ru` без типа для этого не используется: её легко принять за одно имя хоста.
+Выгрузка `geosite-compact_category-ru.txt` и `.json` совпадает с форматом v2fly: голое имя уже означает суффикс, поэтому `yandex.com` и `kaspersky.com` пишутся без `domain:`. Префикс `domain:` ставится только у доменов первого уровня — **`domain:ru`**, **`domain:yandex`**, — чтобы их не принять за одно имя хоста. `domain:ru` покрывает все `*.ru`. Общие маски стоят в начале списка.
 
 Итого: **отсутствие конкретного хоста в дампе ≠ отсутствие в бинарнике и ≠ «не матчится»**. В Xray / sing-box **`domain_suffix: ru`** матчит и `nalog.ru`, и `gosuslugi.ru`.
 
@@ -140,6 +140,6 @@ IP-чекеры (чтобы показывали реальный/нужный �
 - **`scripts/build_and_validate_srs.sh`** — compact `.dat` → `.srs` + проверка sing-box.
 - **`scripts/export_lists_json.py`** — `dist/text/*.txt` → JSON-массивы (`*.json`).
 - **`cmd/summarize-geosite`** — убирает домены, уже покрытые более широкой маской того же тега.
-- **`cmd/export-geosite-lists`** — пишет `dist/text/geosite-compact_*.txt` и `.json` с явными `domain:` / `full:`.
+- **`cmd/export-geosite-lists`** — пишет `dist/text/geosite-compact_*.txt` и `.json`; `domain:` только у доменов первого уровня.
 - **`scripts/flatten_category_ru.py`** — устарело для прод-сборки; только эксперименты.
 - **`scripts/flatten_geosite_includes.py`** — вспомогательно для текстов v2dat.

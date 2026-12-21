@@ -1,9 +1,9 @@
 // export-geosite-lists writes geosite tags as explicit rules.
 //
-// v2dat unpack prints domain rules without a type prefix, so the suffix rule
-// "ru" looks like a single hostname. After summarization that hides the
-// general masks. This exporter writes domain: / full: / keyword: / regexp:
-// and puts broader domain rules first.
+// v2fly treats a bare name as a domain/suffix rule, so yandex.com does not
+// need a domain: prefix. First-level names such as ru and yandex are written
+// as domain:ru and domain:yandex so they are not read as a single hostname.
+// full:, keyword: and regexp: keep their prefixes. Broader rules come first.
 package main
 
 import (
@@ -94,10 +94,14 @@ func formatRules(domains []*routercommon.Domain) []string {
 		case routercommon.Domain_Regex:
 			kind = "regexp"
 		}
+		line := d.Value
+		if kind != "domain" || !strings.Contains(d.Value, ".") {
+			line = kind + ":" + d.Value
+		}
 		rules = append(rules, rule{
 			kind:  kind,
 			value: d.Value,
-			line:  kind + ":" + d.Value,
+			line:  line,
 		})
 	}
 	sort.Slice(rules, func(i, j int) bool {
