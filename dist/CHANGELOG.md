@@ -1,5 +1,33 @@
 # История изменений compact geo
 
+## 2026-12-21 20:24 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 1179 | 907 | 0 | 272 |
+| geosite category-ads | 857 | 857 | 0 | 0 |
+| geosite category-ip-check | 1731 | 1731 | 0 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25492 | 25492 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `bf0ba56642cc` | `12d3255e43e3` |
+| `geosite-compact.dat` | `5abe62b638f2` | `4fb2797b95cc` |
+| `geoip-ru.srs` | `6e757f90b4ba` | `6e757f90b4ba` |
+| `geosite-category-ru.srs` | `24a209d38d22` | `008cc4aa63ef` |
+| `geosite-category-ip-check.srs` | `69677ae753d3` | `69677ae753d3` |
+
+<details><summary>Примеры +/− (кратко)</summary>
+
+**geosite category-ru**
+- удалено: `a.mts.ru`, `ad.mail.ru`, `adfox.ru`, `adfox.yandex.ru`, `admetrica.ru`, `adriver.ru`, `ads.sber.ru`, `ads.viqeo.tv`, `ads.yandex`, `ads.yandex.ru`, `adv.vk.com`, `adv.yandex.com` … (+260)
+
+</details>
+
 ## 2026-12-21 10:19 UTC
 
 ### Изменения в базах
@@ -968,29 +996,3 @@ _Изменились только бинарники/прочие артефа�
 | `geosite-category-ru.srs` | `136c9b6a26cd` | `136c9b6a26cd` |
 
 _Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
-
-## 2026-10-25 08:17 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1146 | 1146 | 0 | 0 |
-| geosite category-ads | 844 | 845 | 1 | 0 |
-| geosite private | 133 | 133 | 0 | 0 |
-| geoip ru | 25107 | 25107 | 0 | 0 |
-| geoip private | 28 | 28 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `d912672d613f` | `b85bf6ad1b2d` |
-| `geosite-compact.dat` | `77ab3134032c` | `c419923551d6` |
-| `geoip-ru.srs` | `4c71ec0cb5c6` | `4c71ec0cb5c6` |
-| `geosite-category-ru.srs` | `136c9b6a26cd` | `136c9b6a26cd` |
-
-<details><summary>Примеры +/− (кратко)</summary>
-
-**geosite category-ads**
-- добавлено: `gdtimg.com`
-
-</details>

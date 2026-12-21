@@ -1,3 +1,4 @@
+regexp:^speed\.(coe|open)\.ad\.[a-z]{2,6}\.prod\.hosts\.ooklaserver\.net$
 2mdn-cn.net
 2mdn.net
 51y5.net
@@ -100,8 +101,8 @@ ads.unitychina.cn
 ads.viqeo.tv
 ads.wteam.xyz
 ads.yahoo.com
-ads.yandex.ru
 ads.yandex
+ads.yandex.ru
 ads.youtube.com
 adsadvisor.io
 adscdn.baidu.com
@@ -492,8 +493,8 @@ nbsdk-baichuan.alicdn.com
 nbsdk-baichuan.taobao.com
 nelreports.net
 neon.click
-new-aaid.umeng.com.gds.alibabadns.com
 new-aaid.umeng.com
+new-aaid.umeng.com.gds.alibabadns.com
 nsclick.baidu.com
 nsclickvideo.baidu.com
 obs.mts.ru
@@ -847,11 +848,10 @@ full:web-analytics.wildberries.ru
 full:whiteline.mail.ru
 full:wlog.kuaishou.com
 full:xapi.ozon.by
+full:xapi.ozon.com
 full:xapi.ozon.com.by
 full:xapi.ozon.com.kz
-full:xapi.ozon.com
 full:xapi.ozon.kz
 full:xapi.ozon.ru
 full:xapi.ozonru.me
 full:xray.mail.ru
-regexp:^speed\.(coe|open)\.ad\.[a-z]{2,6}\.prod\.hosts\.ooklaserver\.net$
