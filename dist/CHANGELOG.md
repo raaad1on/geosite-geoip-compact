@@ -1,5 +1,43 @@
 # История изменений compact geo
 
+## 2026-12-21 20:36 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 907 | 907 | 893 | 893 |
+| geosite category-ads | 857 | 857 | 695 | 695 |
+| geosite category-ip-check | 1731 | 1731 | 1587 | 1587 |
+| geosite private | 133 | 133 | 110 | 110 |
+| geoip ru | 25492 | 25492 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `12d3255e43e3` | `12d3255e43e3` |
+| `geosite-compact.dat` | `4fb2797b95cc` | `4fb2797b95cc` |
+| `geoip-ru.srs` | `6e757f90b4ba` | `6e757f90b4ba` |
+| `geosite-category-ru.srs` | `008cc4aa63ef` | `008cc4aa63ef` |
+| `geosite-category-ip-check.srs` | `69677ae753d3` | `69677ae753d3` |
+
+<details><summary>Примеры +/− (кратко)</summary>
+
+**geosite category-ru**
+- добавлено: `1440.space`, `1917live.red`, `24h.tv`, `2gis.ae`, `2gis.am`, `2gis.az`, `2gis.by`, `2gis.com`, `2gis.com.cy`, `2gis.cz`, `2gis.ge`, `2gis.kg` … (+881)
+- удалено: `domain:1440.space`, `domain:1917live.red`, `domain:24h.tv`, `domain:2gis.ae`, `domain:2gis.am`, `domain:2gis.az`, `domain:2gis.by`, `domain:2gis.com`, `domain:2gis.com.cy`, `domain:2gis.cz`, `domain:2gis.ge`, `domain:2gis.kg` … (+881)
+**geosite category-ads**
+- добавлено: `2mdn-cn.net`, `2mdn.net`, `51y5.net`, `a.adtng.com`, `a.alimama.cn`, `a.market.xiaomi.com`, `a.mts.ru`, `a.youdao.com`, `aaid.umeng.com`, `aaxads.com`, `acjs.aliyun.com`, `ad-cdn.qingting.fm` … (+683)
+- удалено: `domain:2mdn-cn.net`, `domain:2mdn.net`, `domain:51y5.net`, `domain:a.adtng.com`, `domain:a.alimama.cn`, `domain:a.market.xiaomi.com`, `domain:a.mts.ru`, `domain:a.youdao.com`, `domain:aaid.umeng.com`, `domain:aaxads.com`, `domain:acjs.aliyun.com`, `domain:ad-cdn.qingting.fm` … (+683)
+**geosite category-ip-check**
+- добавлено: `02ip.ru`, `101ip.ru`, `1ip.fr`, `1ip.io`, `1ip.it`, `1ip.kz`, `1ip.nl`, `2ip.cc`, `2ip.ee`, `2ip.eu`, `2ip.ge`, `2ip.info` … (+1575)
+- удалено: `domain:02ip.ru`, `domain:101ip.ru`, `domain:1ip.fr`, `domain:1ip.io`, `domain:1ip.it`, `domain:1ip.kz`, `domain:1ip.nl`, `domain:2ip.cc`, `domain:2ip.ee`, `domain:2ip.eu`, `domain:2ip.ge`, `domain:2ip.info` … (+1575)
+**geosite private**
+- добавлено: `1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa`, `10.in-addr.arpa`, `100.100.in-addr.arpa`, `100.51.198.in-addr.arpa`, `101.100.in-addr.arpa`, `102.100.in-addr.arpa`, `103.100.in-addr.arpa`, `104.100.in-addr.arpa`, `105.100.in-addr.arpa`, `106.100.in-addr.arpa`, `107.100.in-addr.arpa`, `108.100.in-addr.arpa` … (+98)
+- удалено: `domain:1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa`, `domain:10.in-addr.arpa`, `domain:100.100.in-addr.arpa`, `domain:100.51.198.in-addr.arpa`, `domain:101.100.in-addr.arpa`, `domain:102.100.in-addr.arpa`, `domain:103.100.in-addr.arpa`, `domain:104.100.in-addr.arpa`, `domain:105.100.in-addr.arpa`, `domain:106.100.in-addr.arpa`, `domain:107.100.in-addr.arpa`, `domain:108.100.in-addr.arpa` … (+98)
+
+</details>
+
 ## 2026-12-21 20:29 UTC
 
 ### Изменения в базах
@@ -988,27 +1026,6 @@ _Изменились только бинарники/прочие артефа�
 | --- | --- | --- |
 | `geoip-compact.dat` | `b85bf6ad1b2d` | `d912672d613f` |
 | `geosite-compact.dat` | `1b0dd12122c3` | `1b0dd12122c3` |
-| `geoip-ru.srs` | `4c71ec0cb5c6` | `4c71ec0cb5c6` |
-| `geosite-category-ru.srs` | `136c9b6a26cd` | `136c9b6a26cd` |
-
-_Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
-
-## 2026-10-27 08:50 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1146 | 1146 | 0 | 0 |
-| geosite category-ads | 845 | 845 | 0 | 0 |
-| geosite private | 133 | 133 | 0 | 0 |
-| geoip ru | 25107 | 25107 | 0 | 0 |
-| geoip private | 28 | 28 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `d912672d613f` | `b85bf6ad1b2d` |
-| `geosite-compact.dat` | `c419923551d6` | `1b0dd12122c3` |
 | `geoip-ru.srs` | `4c71ec0cb5c6` | `4c71ec0cb5c6` |
 | `geosite-category-ru.srs` | `136c9b6a26cd` | `136c9b6a26cd` |
 
