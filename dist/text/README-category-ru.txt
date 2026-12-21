@@ -1,6 +1,6 @@
-О текстовом дампе geosite-compact_category-ru.txt
+О дампе geosite-compact_category-ru.txt / .json
 -----------------------------------------------
-В списке намеренно нет отдельных хостов, которые уже покрыты более широкой маской:
-зона ru (nalog.ru, gosuslugi.ru, *.ru), а также родители вроде yandex.com и kaspersky.com.
-Суммаризация: cmd/summarize-geosite. В Xray/sing-box матчинг сохраняется.
-См. README репозитория.
+Правила записаны с типом: domain: — суффикс (domain:ru покрывает все *.ru),
+full: — только точное имя. Общие маски стоят в начале списка.
+Отдельные хосты, уже покрытые domain:ru, domain:yandex.com, domain:kaspersky.com
+и другими родителями, в вывод не дублируются. См. README репозитория.
