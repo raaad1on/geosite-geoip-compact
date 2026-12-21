@@ -164,16 +164,18 @@ jobs:
         run: |
           mkdir -p dist/text
           v2dat unpack geoip -o dist/text -f ru -f private dist/geoip-compact.dat
-          v2dat unpack geosite -o dist/text \
-            -f private -f category-ru -f category-ads -f category-ip-check \
-            dist/geosite-compact.dat
+          # domain:ru / domain:yandex / domain:kaspersky.com — общие маски, не голые имена хостов
+          go run ./cmd/export-geosite-lists \
+            -input dist/geosite-compact.dat \
+            -out dist/text \
+            -tags "private,category-ru,category-ads,category-ip-check"
           printf '%s\n' \
-            'О текстовом дампе geosite-compact_category-ru.txt' \
+            'О дампе geosite-compact_category-ru.txt / .json' \
             '-----------------------------------------------' \
-            'В списке намеренно нет отдельных хостов, которые уже покрыты более широкой маской:' \
-            'зона ru (nalog.ru, gosuslugi.ru, *.ru), а также родители вроде yandex.com и kaspersky.com.' \
-            'Суммаризация: cmd/summarize-geosite. В Xray/sing-box матчинг сохраняется.' \
-            'См. README репозитория.' \
+            'Правила записаны с типом: domain: — суффикс (domain:ru покрывает все *.ru),' \
+            'full: — только точное имя. Общие маски стоят в начале списка.' \
+            'Отдельные хосты, уже покрытые domain:ru, domain:yandex.com, domain:kaspersky.com' \
+            'и другими родителями, в вывод не дублируются. См. README репозитория.' \
             > dist/text/README-category-ru.txt
           printf '%s\n' \
             'geosite:category-ip-check' \
@@ -190,6 +192,12 @@ jobs:
             echo "category-ru list is empty"
             exit 1
           fi
+          for rule in domain:ru domain:yandex domain:yandex.com domain:kaspersky.com; do
+            grep -qx "$rule" dist/text/geosite-compact_category-ru.txt || {
+              echo "missing general rule in category-ru export: $rule"
+              exit 1
+            }
+          done
           python3 - <<'PY'
           from pathlib import Path
 
@@ -226,11 +234,13 @@ jobs:
       # Те же списки, что в .txt, в виде JSON-массива строк
       - name: Export domain/CIDR lists as JSON arrays
         run: |
-          python3 scripts/export_lists_json.py --dir dist/text
+          # geoip txt → json; geosite json уже пишет export-geosite-lists
+          python3 scripts/export_lists_json.py --dir dist/text --glob 'geoip-compact_*.txt'
           test -s dist/text/geosite-compact_category-ru.json
           test -s dist/text/geosite-compact_category-ip-check.json
-          python3 -c "import json; d=json.load(open('dist/text/geosite-compact_category-ru.json')); assert isinstance(d,list) and len(d)>0; print('category-ru json:', len(d))"
+          python3 -c "import json; d=json.load(open('dist/text/geosite-compact_category-ru.json')); assert isinstance(d,list) and 'domain:ru' in d and 'domain:yandex' in d; print('category-ru json:', len(d))"
           python3 -c "import json; d=json.load(open('dist/text/geosite-compact_category-ip-check.json')); assert isinstance(d,list) and len(d)>100; print('category-ip-check json:', len(d))"
+          python3 -c "import json; d=json.load(open('dist/text/geoip-compact_ru.json')); assert isinstance(d,list) and len(d)>1000; print('geoip ru json:', len(d))"
 
       # geoview → JSON (version 1) → sing-box rule-set compile → .srs
       # + match nalog.ru/gosuslugi.ru + sing-box check с local binary rule_set
