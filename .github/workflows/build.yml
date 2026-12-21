@@ -142,6 +142,13 @@ jobs:
             -format geoip \
             -strict=false
 
+      # v2fly polishList оставляет domain:@ads, даже если родитель без атрибутов
+      # (ru, kaspersky.com, yandex.com) уже покрывает тот же хост.
+      # Для целого тега такие правила не меняют матчинг — убираем их.
+      - name: Summarize geosite rules
+        run: |
+          go run ./cmd/summarize-geosite -input dist/geosite-compact.dat
+
       - name: Verify geoip-compact contains tag ru
         run: |
           mkdir -p work/geoip-verify
@@ -163,10 +170,10 @@ jobs:
           printf '%s\n' \
             'О текстовом дампе geosite-compact_category-ru.txt' \
             '-----------------------------------------------' \
-            'В списке намеренно нет многих отдельных *.ru (nalog.ru, gosuslugi.ru и т.д.),' \
-            'если уже есть правило зоны "ru" (tld-ru): domain-list-community удаляет' \
-            'избыточные поддомены (polishList). В Xray geosite:category-ru матчит' \
-            'эти хосты через правило на зону .ru. См. README репозитория.' \
+            'В списке намеренно нет отдельных хостов, которые уже покрыты более широкой маской:' \
+            'зона ru (nalog.ru, gosuslugi.ru, *.ru), а также родители вроде yandex.com и kaspersky.com.' \
+            'Суммаризация: cmd/summarize-geosite. В Xray/sing-box матчинг сохраняется.' \
+            'См. README репозитория.' \
             > dist/text/README-category-ru.txt
           printf '%s\n' \
             'geosite:category-ip-check' \
@@ -183,6 +190,38 @@ jobs:
             echo "category-ru list is empty"
             exit 1
           fi
+          python3 - <<'PY'
+          from pathlib import Path
+
+          def parse(line):
+              line = line.strip()
+              if not line or line.startswith("#"):
+                  return None
+              kind, val = "domain", line
+              if line.startswith("full:"):
+                  kind, val = "full", line[5:]
+              elif line.startswith("domain:"):
+                  kind, val = "domain", line[7:]
+              elif line.startswith(("keyword:", "regexp:")):
+                  return None
+              return kind, val.split()[0].lower()
+
+          lines = [parse(l) for l in Path("dist/text/geosite-compact_category-ru.txt").read_text().splitlines()]
+          lines = [x for x in lines if x]
+          parents = {v for k, v in lines if k == "domain"}
+          bad = []
+          for kind, val in lines:
+              parts = val.split(".")
+              start = 0 if kind == "full" else 1
+              for i in range(start, len(parts)):
+                  cand = ".".join(parts[i:])
+                  if cand in parents and not (kind == "domain" and cand == val):
+                      bad.append(f"{kind}:{val} covered by {cand}")
+                      break
+          if bad:
+              raise SystemExit("category-ru still has redundant rules:\n" + "\n".join(bad[:20]))
+          print(f"category-ru summarized: {len(lines)} rules, parents={len(parents)}")
+          PY
 
       # Те же списки, что в .txt, в виде JSON-массива строк
       - name: Export domain/CIDR lists as JSON arrays

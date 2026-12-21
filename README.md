@@ -13,6 +13,7 @@
   3. Из [runetfreedom/russia-v2ray-rules-dat](https://github.com/runetfreedom/russia-v2ray-rules-dat) распаковываются **`category-ru`**, **`category-gov-ru`**, **`ru-available-only-inside`**.
   4. В конец **оригинального** `category-ru` дописываются только строки RunetFreedom, **которых нет** в эталонном unpack (нормализованное сравнение), см. **`scripts/append_runet_extras_to_category_ru.py`**.
   5. Снова **`go run ./`** → финальный **`dlc.dat`**.
+  6. После нарезки compact `geosite.dat` правила **суммаризируются** (`go run ./cmd/summarize-geosite`): домен или `full:` удаляется, если его уже покрывает более широкое правило того же тега.
 
 **Почему не «плоский flatten» в Python:** скрипт `flatten_category_ru.py` обходил только текст и **не** повторял логику Go (фильтры атрибутов на `include:`, `polishList`). **Почему не подмена всего файла распакованным списком:** повторный `go run` снова прогоняет `polishList` и может **схлопнуть** уже корректный набор правил (число записей падало).
 
@@ -50,9 +51,11 @@
 
 Рекурсия **`include:`** и **`category-gov-ru` отрабатывают** — домены попадают в промежуточный набор при сборке [domain-list-community](https://github.com/v2fly/domain-list-community).
 
-Дальше срабатывает **`polishList`** в `go run ./`: если в списке уже есть правило корневого домена **`ru`** (из `include:tld-ru`), то отдельные сайты вида **`*.ru`** считаются **избыточными** и **удаляются из protobuf**, потому что зона **`.ru` целиком** уже покрыта одним правилом. В Xray / sing-box это тот же смысл: **`domain_suffix: ru`** матчит и `nalog.ru`, и `gosuslugi.ru`.
+Дальше срабатывает **`polishList`** в `go run ./`: если в списке уже есть правило корневого домена **`ru`** (из `include:tld-ru`), то отдельные сайты вида **`*.ru` без атрибутов** считаются избыточными. Правила с атрибутом (`adfox.ru:@ads`) штатный polish **оставляет**, потому что родитель `ru` атрибута `@ads` не имеет. Для целого тега `geosite:category-ru` атрибут не сужает матчинг, поэтому **`cmd/summarize-geosite`** убирает и такие дубли: всё, что уже покрыто `ru`, `yandex.com`, `kaspersky.com` и другими родительскими масками.
 
-Итого: **отсутствие строки в текстовом дампе ≠ отсутствие в бинарнике и ≠ «не матчится»**.
+Отдельные зоны вроде `kaspersky.de` или `yandex.by` остаются: это другие домены, их не покрывают ни `kaspersky.com`, ни суффикс `yandex`.
+
+Итого: **отсутствие строки в текстовом дампе ≠ отсутствие в бинарнике и ≠ «не матчится»**. В Xray / sing-box **`domain_suffix: ru`** матчит и `nalog.ru`, и `gosuslugi.ru`.
 
 ### `dist/` и релиз `latest`
 
@@ -134,5 +137,6 @@ IP-чекеры (чтобы показывали реальный/нужный �
 - **`scripts/build_category_ip_check.py`** — merge IP-чекеров → `category-ip-check`.
 - **`scripts/build_and_validate_srs.sh`** — compact `.dat` → `.srs` + проверка sing-box.
 - **`scripts/export_lists_json.py`** — `dist/text/*.txt` → JSON-массивы (`*.json`).
+- **`cmd/summarize-geosite`** — убирает домены, уже покрытые более широкой маской того же тега.
 - **`scripts/flatten_category_ru.py`** — устарело для прод-сборки; только эксперименты.
 - **`scripts/flatten_geosite_includes.py`** — вспомогательно для текстов v2dat.
