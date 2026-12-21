@@ -1,5 +1,33 @@
 # История изменений compact geo
 
+## 2026-12-21 10:19 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 1178 | 1179 | 1 | 0 |
+| geosite category-ads | 857 | 857 | 0 | 0 |
+| geosite category-ip-check | 1731 | 1731 | 0 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25492 | 25492 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `12d3255e43e3` | `bf0ba56642cc` |
+| `geosite-compact.dat` | `b0b2661b5534` | `5abe62b638f2` |
+| `geoip-ru.srs` | `6e757f90b4ba` | `6e757f90b4ba` |
+| `geosite-category-ru.srs` | `1db89e582119` | `24a209d38d22` |
+| `geosite-category-ip-check.srs` | `69677ae753d3` | `69677ae753d3` |
+
+<details><summary>Примеры +/− (кратко)</summary>
+
+**geosite category-ru**
+- добавлено: `volna.top`
+
+</details>
+
 ## 2026-12-19 09:00 UTC
 
 ### Изменения в базах
@@ -964,31 +992,5 @@ _Изменились только бинарники/прочие артефа�
 
 **geosite category-ads**
 - добавлено: `gdtimg.com`
-
-</details>
-
-## 2026-10-24 08:00 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1146 | 1146 | 0 | 0 |
-| geosite category-ads | 844 | 844 | 0 | 0 |
-| geosite private | 133 | 133 | 0 | 0 |
-| geoip ru | 25107 | 25107 | 0 | 0 |
-| geoip private | 18 | 28 | 10 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `2bc9b28e9d15` | `d912672d613f` |
-| `geosite-compact.dat` | `77ab3134032c` | `77ab3134032c` |
-| `geoip-ru.srs` | `4c71ec0cb5c6` | `4c71ec0cb5c6` |
-| `geosite-category-ru.srs` | `136c9b6a26cd` | `136c9b6a26cd` |
-
-<details><summary>Примеры +/− (кратко)</summary>
-
-**geoip private**
-- добавлено: `100::/64`, `192.31.196.0/24`, `192.52.193.0/24`, `2001::/23`, `2001:db8::/32`, `2620:4f:8000::/48`, `3fff::/20`, `5f00::/16`, `64:ff9b:1::/48`, `64:ff9b::/96`
 
 </details>
