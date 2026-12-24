@@ -1,5 +1,28 @@
 # История изменений compact geo
 
+## 2026-12-24 10:01 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 907 | 907 | 0 | 0 |
+| geosite category-ads | 857 | 857 | 0 | 0 |
+| geosite category-ip-check | 1731 | 1731 | 0 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25492 | 25492 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `12d3255e43e3` | `bf0ba56642cc` |
+| `geosite-compact.dat` | `4fb2797b95cc` | `4fb2797b95cc` |
+| `geoip-ru.srs` | `6e757f90b4ba` | `6e757f90b4ba` |
+| `geosite-category-ru.srs` | `008cc4aa63ef` | `008cc4aa63ef` |
+| `geosite-category-ip-check.srs` | `69677ae753d3` | `69677ae753d3` |
+
+_Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
+
 ## 2026-12-21 20:36 UTC
 
 ### Изменения в базах
@@ -1009,24 +1032,3 @@ _Изменились только бинарники/прочие артефа�
 - добавлено: `ivi.tv`
 
 </details>
-
-## 2026-10-28 09:30 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1146 | 1146 | 0 | 0 |
-| geosite category-ads | 845 | 845 | 0 | 0 |
-| geosite private | 133 | 133 | 0 | 0 |
-| geoip ru | 25107 | 25107 | 0 | 0 |
-| geoip private | 28 | 28 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `b85bf6ad1b2d` | `d912672d613f` |
-| `geosite-compact.dat` | `1b0dd12122c3` | `1b0dd12122c3` |
-| `geoip-ru.srs` | `4c71ec0cb5c6` | `4c71ec0cb5c6` |
-| `geosite-category-ru.srs` | `136c9b6a26cd` | `136c9b6a26cd` |
-
-_Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
