@@ -1,5 +1,28 @@
 # История изменений compact geo
 
+## 2026-12-27 10:00 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 908 | 908 | 0 | 0 |
+| geosite category-ads | 857 | 857 | 0 | 0 |
+| geosite category-ip-check | 1731 | 1731 | 0 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25537 | 25537 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `260a8181685f` | `3721fd4a8216` |
+| `geosite-compact.dat` | `7ebfc3a11bbc` | `7ebfc3a11bbc` |
+| `geoip-ru.srs` | `126a864b219e` | `126a864b219e` |
+| `geosite-category-ru.srs` | `5f8143fca88c` | `5f8143fca88c` |
+| `geosite-category-ip-check.srs` | `69677ae753d3` | `69677ae753d3` |
+
+_Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
+
 ## 2026-12-26 09:39 UTC
 
 ### Изменения в базах
@@ -1005,31 +1028,5 @@ _Изменились только бинарники/прочие артефа�
 
 **geosite category-ru**
 - добавлено: `beget.email`, `zapishu.me`
-
-</details>
-
-## 2026-11-01 10:17 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1147 | 1146 | 0 | 1 |
-| geosite category-ads | 845 | 845 | 0 | 0 |
-| geosite private | 133 | 133 | 0 | 0 |
-| geoip ru | 25157 | 25157 | 0 | 0 |
-| geoip private | 28 | 28 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `d3981943e89b` | `d3981943e89b` |
-| `geosite-compact.dat` | `e06256639051` | `3568a702c168` |
-| `geoip-ru.srs` | `723d40bf23f2` | `723d40bf23f2` |
-| `geosite-category-ru.srs` | `83c507c52eb7` | `bb9c3f62ae80` |
-
-<details><summary>Примеры +/− (кратко)</summary>
-
-**geosite category-ru**
-- удалено: `korona.com`
 
 </details>
