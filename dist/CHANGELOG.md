@@ -1,5 +1,36 @@
 # История изменений compact geo
 
+## 2026-12-29 10:41 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 908 | 910 | 2 | 0 |
+| geosite category-ads | 857 | 859 | 5 | 3 |
+| geosite category-ip-check | 1731 | 1731 | 0 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25537 | 25537 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `3721fd4a8216` | `3721fd4a8216` |
+| `geosite-compact.dat` | `7ebfc3a11bbc` | `ad49037413c2` |
+| `geoip-ru.srs` | `126a864b219e` | `126a864b219e` |
+| `geosite-category-ru.srs` | `5f8143fca88c` | `e366bdfba976` |
+| `geosite-category-ip-check.srs` | `69677ae753d3` | `69677ae753d3` |
+
+<details><summary>Примеры +/− (кратко)</summary>
+
+**geosite category-ru**
+- добавлено: `mediascope.net`, `yadro.com`
+**geosite category-ads**
+- добавлено: `ads-api.tiktok.com`, `ads-sg.tiktok.com`, `ads.tiktok.com`, `full:ads-api.twitter.com`, `full:o30969.ingest.us.sentry.io`
+- удалено: `analytics.tiktok.com`, `appsflyersdk.com`, `static.hotjar.com`
+
+</details>
+
 ## 2026-12-27 10:00 UTC
 
 ### Изменения в базах
@@ -1002,31 +1033,5 @@ _Изменились только бинарники/прочие артефа�
 **geoip ru**
 - добавлено: `130.49.188.0/30`, `130.49.188.128/25`, `130.49.188.16/28`, `130.49.188.32/27`, `130.49.188.4/32`, `130.49.188.6/31`, `130.49.188.64/26`, `130.49.188.8/29`, `130.49.189.0/24`, `130.49.190.0/23`, `135.106.105.0/24`, `135.106.109.0/24` … (+130)
 - удалено: `107.150.93.0/24`, `130.49.188.0/22`, `137.22.144.0/20`, `153.80.176.0/20`, `157.228.158.0/23`, `165.231.144.0/22`, `165.231.156.0/22`, `170.168.128.0/24`, `170.168.16.0/23`, `170.168.19.0/24`, `170.168.20.0/22`, `176.103.80.0/24` … (+43)
-
-</details>
-
-## 2026-11-03 10:41 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1146 | 1148 | 2 | 0 |
-| geosite category-ads | 845 | 845 | 0 | 0 |
-| geosite private | 133 | 133 | 0 | 0 |
-| geoip ru | 25157 | 25157 | 0 | 0 |
-| geoip private | 28 | 28 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `d3981943e89b` | `c89b0b6cf89e` |
-| `geosite-compact.dat` | `3568a702c168` | `23e89adee6d2` |
-| `geoip-ru.srs` | `723d40bf23f2` | `723d40bf23f2` |
-| `geosite-category-ru.srs` | `bb9c3f62ae80` | `82b68de0a09b` |
-
-<details><summary>Примеры +/− (кратко)</summary>
-
-**geosite category-ru**
-- добавлено: `beget.email`, `zapishu.me`
 
 </details>

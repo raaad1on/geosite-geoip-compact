@@ -1,5 +1,5 @@
 
-Žæ
+ˆç
 CATEGORY-ADSOB^speed\.(coe|open)\.ad\.[a-z]{2,6}\.prod\.hosts\.ooklaserver\.net$
 ads2mdn-cn.net
 ads2mdn.net
@@ -90,8 +90,12 @@ adkwai.com
 ads&ads-api-o.api.leiniao.com
 adsads-api-t.my7v.com
 ads!ads-api.duolingo.com
+ads(ads-api.tiktok.com
+!cn
 ads"ads-o.res.leiniao.com
 adsads-pixiv.net
+ads'ads-sg.tiktok.com
+!cn
 adsads-twitter.com
 adsads-union.jd.com
 ads#ads-uo.api.leiniao.com
@@ -102,6 +106,8 @@ adkwai.com
 ads"ads.service.kugou.com
 adsads.sina.com
 adsads.sohu.com
+ads$ads.tiktok.com
+!cn
 adsads.trafficjunky.net	ads.uc.cn
 adsads.union.jd.com
 adsads.unitychina.cn
@@ -182,8 +188,6 @@ adv.vk.com
 	telemetry7analytics.cloud.unity3d.com
 ads
 	telemetry#analytics.facebook.com
-ads*analytics.tiktok.com
-!cn
 adsanalytics.umetrip.comanalytics.vk.com
 ads6analytics.vpc.duolingo.com
 ads
@@ -217,7 +221,7 @@ applvn.com1appmetrica.yandex.com
 ads
 	telemetry0appmetrica.yango.com
 ads
-	telemetryappsflyersdk.com(apptracer.ru
+	telemetry(apptracer.ru
 ads
 	telemetryar.umeng.com
 adsark.letv.com
@@ -673,7 +677,7 @@ shuzilm.cn(slog.sina.cn
 ads
 	telemetry*stat.youku.com
 ads
-	telemetrystatic.hotjar.comstatic.javhd.comstatic.sensorsdata.cn3statis.api.3g.youku.com
+	telemetrystatic.javhd.comstatic.sensorsdata.cn3statis.api.3g.youku.com
 ads
 	telemetry2stats.music.xiaomi.com
 ads
@@ -779,6 +783,7 @@ yfanads.cnyfanads.com yk-ssp.ad.youku.com
 adsadblogger.vk.ru
 ads'adeventtracker.spotify.com
 adsadfstat.yandex.ru
+ads ads-api.twitter.com
 ads$ads-gate.wildberries.ru
 ads ads-img.mozilla.org
 ads'ads-integration.rustore.ru
@@ -895,6 +900,8 @@ bs.mail.ru
 ads4o207216.ingest.sentry.io
 ads
 	telemetry7o207216.ingest.us.sentry.io
+ads
+	telemetry6o30969.ingest.us.sentry.io
 ads
 	telemetry3o33249.ingest.sentry.io
 ads
@@ -1263,7 +1270,7 @@ ipaddy.netipcom.ccipgeo.vercel.appipgeobase.ru	ipinfo.cv
 portmap.iostat.ripe.nettwojeip.wp.plv4.ipv6-test.comv4v6.ipv6-test.comv6.ipv6-test.comv6ip.mail.ruv6test.ipgg.cn
 cnwhatismyip.akamai.comwhatismyip.everdot.orgwhatismyip.unc.edu%!whatsmyip.mw-rmm.barracudamsp.com!whois.pconline.com.cn
 cnwww.whatismyip.ca
-Ð~
+ó~
 CATEGORY-RU
 1440.space1917live.red
 24h.tv2gis.ae2gis.am2gis.az2gis.by2gis.com2gis.com.cy2gis.cz2gis.ge2gis.kg2gis.kz	2gis.tech2gis.tj2gis.uz	3ebra.net4epenaxa.com5post.marketaccesspoint.uz
@@ -1325,7 +1332,7 @@ ktech.teamkvantora.ai	lenta.com
 lenta.techlexgarant.com
 lovina.app
 magnit.commail-carrotquest.iomailicq.orgmaritimebank.commcc250.pub.3gppnetwork.org
-mcs.stmedrocket.me	medsi.com	medsi.promegabitus.commegafon.cloudmegafon.commegamarket.tech
+mcs.stmediascope.netmedrocket.me	medsi.com	medsi.promegabitus.commegafon.cloudmegafon.commegamarket.tech
 mel.fmmemealerts.commeteofor.commeteofor.st	meteum.ai
 mfa.centermindbox.cloudmindbox.groupmindbox.site
 mindbox.somirabilis.commirandaicq.commobile-bb.commobile-icq.commobileicq.commoex.commore.tv
@@ -1398,7 +1405,7 @@ vkuser.netvkuseraudio.comvkuseraudio.netvkuserlive.comvk
 	telemetrywhitesaas.comwhoosh.bike	wibes.comwildberries.amwildberries.bywildberries.co.ilwildberries.eswildberries.euwildberries.gewildberries.kgwildberries.kzwildberries.ltwildberries.tjwildberries.tmwildberries.uzwink.amworldcuprussia.com	x5.ai
 x5.com
 x5.digitalx5.groupx5.mediax5.teamx5.techx5static.netxlnk.msxn-----6kc7adj0c9esa.com xn----7sbaba0dc6cdn7cxcj.com#xn----7sbabae2a0bnvtsfr4loc.com"xn----7sbbab6bregnh7b8if5b.comxn----7sbbamm1bv2bh7i.comxn----8sbaroledu6bi7j.comxn----8sbeoy5bze.comxn--80adxhksxn--80aqcf7a6do.comxn--80asehdb
-xn--80aswgxn--90ab.comxn--90aifd0az.shopxn--b1aechhj6bof8g5a.site	xn--c1avgxn--d1abkf4ap.funxn--d1acj3bxn--e1adjldbbpv.xn--90aisxn--h1ao.site	xn--p1acfxn--p1ai	ya.ccyadi.sk	yads.tech
+xn--80aswgxn--90ab.comxn--90aifd0az.shopxn--b1aechhj6bof8g5a.site	xn--c1avgxn--d1abkf4ap.funxn--d1acj3bxn--e1adjldbbpv.xn--90aisxn--h1ao.site	xn--p1acfxn--p1ai	ya.ccyadi.sk	yadro.com	yads.tech
 ads
 yandexyandex-ad.cn
 cnyandex-bank.netyandex-team.comyandex.aeroyandex.asia	yandex.az	yandex.byyandex.cloudyandex.co.il

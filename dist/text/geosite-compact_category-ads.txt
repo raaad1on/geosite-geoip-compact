@@ -39,7 +39,6 @@ app-measurement-cn.com
 app-measurement.com
 applovin.com
 applvn.com
-appsflyersdk.com
 apptracer.ru
 atom-data.io
 beizi.biz
@@ -217,12 +216,15 @@ adnet.sohu.com
 adping.qq.com
 ads-api-t.my7v.com
 ads-api.duolingo.com
+ads-api.tiktok.com
+ads-sg.tiktok.com
 ads-union.jd.com
 ads.huan.tv
 ads.huantest.com
 ads.sber.ru
 ads.sina.com
 ads.sohu.com
+ads.tiktok.com
 ads.trafficjunky.net
 ads.uc.cn
 ads.unitychina.cn
@@ -274,7 +276,6 @@ an.yandex.ru
 analytics-alv.google.com
 analytics.163.com
 analytics.facebook.com
-analytics.tiktok.com
 analytics.umetrip.com
 analytics.vk.com
 api-adservices.apple.com
@@ -492,7 +493,6 @@ spcode.baidu.com
 splash-ads.unitychina.cn
 sr-client-cfg.amplitude.com
 stat.youku.com
-static.hotjar.com
 static.javhd.com
 static.sensorsdata.cn
 syh.zybang.com
@@ -704,6 +704,7 @@ full:adblogger.vk.com
 full:adblogger.vk.ru
 full:adeventtracker.spotify.com
 full:adfstat.yandex.ru
+full:ads-api.twitter.com
 full:ads-gate.wildberries.ru
 full:ads-img.mozilla.org
 full:ads-integration.rustore.ru
@@ -853,5 +854,6 @@ full:stats.dev.telega.info
 full:xapi.ozon.com.by
 full:xapi.ozon.com.kz
 full:o207216.ingest.us.sentry.io
+full:o30969.ingest.us.sentry.io
 full:o33249.ingest.us.sentry.io
 regexp:^speed\.(coe|open)\.ad\.[a-z]{2,6}\.prod\.hosts\.ooklaserver\.net$
