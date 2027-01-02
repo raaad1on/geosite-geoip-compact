@@ -1,5 +1,33 @@
 # История изменений compact geo
 
+## 2027-01-02 10:06 UTC
+
+### Изменения в базах
+
+| Список | Было | Стало | + | − |
+| --- | ---: | ---: | ---: | ---: |
+| geosite category-ru | 910 | 911 | 1 | 0 |
+| geosite category-ads | 860 | 860 | 0 | 0 |
+| geosite category-ip-check | 1731 | 1731 | 0 | 0 |
+| geosite private | 133 | 133 | 0 | 0 |
+| geoip ru | 25476 | 25476 | 0 | 0 |
+| geoip private | 28 | 28 | 0 | 0 |
+
+| Файл | sha256 (было) | sha256 (стало) |
+| --- | --- | --- |
+| `geoip-compact.dat` | `d0ab0f12172b` | `d0ab0f12172b` |
+| `geosite-compact.dat` | `df7e8ee4c9fe` | `4a98e3e76a2a` |
+| `geoip-ru.srs` | `53ac74bea510` | `53ac74bea510` |
+| `geosite-category-ru.srs` | `e366bdfba976` | `3264ba50eb2c` |
+| `geosite-category-ip-check.srs` | `69677ae753d3` | `69677ae753d3` |
+
+<details><summary>Примеры +/− (кратко)</summary>
+
+**geosite category-ru**
+- добавлено: `glinka.app`
+
+</details>
+
 ## 2027-01-01 10:52 UTC
 
 ### Изменения в базах
@@ -1013,29 +1041,3 @@ _Изменились только бинарники/прочие артефа�
 | `geosite-category-ru.srs` | `c21a4924c75e` | `c21a4924c75e` |
 
 _Изменились только бинарники/прочие артефакты (без диффа текстовых списков)._
-
-## 2026-11-08 10:05 UTC
-
-### Изменения в базах
-
-| Список | Было | Стало | + | − |
-| --- | ---: | ---: | ---: | ---: |
-| geosite category-ru | 1148 | 1149 | 1 | 0 |
-| geosite category-ads | 849 | 849 | 0 | 0 |
-| geosite private | 133 | 133 | 0 | 0 |
-| geoip ru | 25244 | 25244 | 0 | 0 |
-| geoip private | 28 | 28 | 0 | 0 |
-
-| Файл | sha256 (было) | sha256 (стало) |
-| --- | --- | --- |
-| `geoip-compact.dat` | `a91699592e51` | `3644013c95cd` |
-| `geosite-compact.dat` | `6bfb5430fae6` | `3591eccf3bc3` |
-| `geoip-ru.srs` | `1d13b1fde576` | `1d13b1fde576` |
-| `geosite-category-ru.srs` | `82b68de0a09b` | `c21a4924c75e` |
-
-<details><summary>Примеры +/− (кратко)</summary>
-
-**geosite category-ru**
-- добавлено: `otzovik.com`
-
-</details>
